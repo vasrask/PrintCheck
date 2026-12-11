@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install compiler
+        run: |
+          if [ "${{ matrix.compiler }}" = "clang" ]; then
+            sudo apt-get update
+            sudo apt-get install -y clang
+          fi
+      - name: Configure
+        env:
+          CC: ${{ matrix.compiler }}
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+      - name: Configure benchmark build
+        env:
+          CC: ${{ matrix.compiler }}
+        run: cmake -S . -B benchmark-build -DCMAKE_BUILD_TYPE=Release -DBUILD_BENCHMARKS=ON
+      - name: Build benchmarks
+        run: cmake --build benchmark-build --parallel
+      - name: Run benchmarks
+        run: ./benchmark-build/storage_benchmarks
+
+  sanitizers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        env:
+          CC: clang
+        run: cmake -S . -B sanitizer-build -DCMAKE_BUILD_TYPE=Debug -DENABLE_SANITIZERS=ON
+      - name: Build
+        run: cmake --build sanitizer-build --parallel
+      - name: Test
+        run: ctest --test-dir sanitizer-build --output-on-failure
