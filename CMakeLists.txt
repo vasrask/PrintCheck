@@ -83,3 +83,7 @@ if(BUILD_BENCHMARKS)
         src/trees.c)
     target_include_directories(storage_benchmarks PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 endif()
+
+include(GNUInstallDirs)
+
+install(TARGETS printcheck RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

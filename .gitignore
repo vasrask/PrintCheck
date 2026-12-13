@@ -5,6 +5,16 @@
 /CMakeCache.txt
 /Testing/
 /archive/
+/staging/
+/debian/.debhelper/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/printcheck/
+/debian/printcheck-dbgsym/
+/debian/*.substvars
+/debian/*.debhelper.log
+/debian/*.debhelper
+/obj-*/
 *.exe
 *.o
 *.obj

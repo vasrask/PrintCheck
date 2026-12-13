@@ -1,0 +1,18 @@
+Source: printcheck
+Section: utils
+Priority: optional
+Maintainer: Vasiliki Raskopoulou <vasrask@gmail.com>
+Build-Depends: debhelper-compat (= 13), cmake
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/vasrask/PrintCheck
+
+Package: printcheck
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Command-line utility for 3D mesh inspection
+ PrintCheck analyzes STL and OBJ meshes, providing geometric
+ measuremenet, topology, validation and material estimates.
+ .
+ It supports ASCII and binary STL files, simple OBJ models and
+ TXT or JSON output.
