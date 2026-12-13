@@ -12,7 +12,7 @@ Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: Command-line utility for 3D mesh inspection
  PrintCheck analyzes STL and OBJ meshes, providing geometric
- measuremenet, topology, validation and material estimates.
+ measurements, topology, validation and material estimates.
  .
  It supports ASCII and binary STL files, simple OBJ models and
  TXT or JSON output.
